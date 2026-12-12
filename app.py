@@ -34,6 +34,10 @@ def smash(words):
     new_str = " ".join(new_list)
     return new_str
 
+def hello_five():
+    return ["Hello world"] * 5
+
+
 #вывод результатов функций через FastAPI на странице в браузере
 @app.get('/square')
 def get_square_num():
@@ -46,3 +50,7 @@ def get_remove_char():
 @app.get('/smash')
 def get_smash():
     return {'result': smash(['I', 'hate', 'myself'])}
+
+@app.get('/hello')
+def get_hello_five():
+    return {"messages": hello_five()}
