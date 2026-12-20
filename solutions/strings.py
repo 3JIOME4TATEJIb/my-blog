@@ -1,25 +1,3 @@
-"""
-    Задачи со строками + вывод результата в браузер через FastAPI
-
-#запуск:
-#перейти к папке файла (путь)
-#venv/Scripts/activate
-#fastapi dev solutions/strings.py
-
-
-#создание локального репозитория (на ПК) для app.py и коммит после скачивания Git
-#!!!Обязательно писать!!!
-#перейти в папку для создания репозитория (с кодом)
-#git config --global user.name "Dmitry"
-#git config --global user.email "dmitriy.kanaev.00@mail.ru"
-#git init
-#git status 
-#git add app.py
-#git commit -m "Сообщение о коммите"
-"""
-
-
-#-------------------3----------------
 def smash(words):
     new_list = []
     for word in words:
