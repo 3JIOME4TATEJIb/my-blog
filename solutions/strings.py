@@ -18,8 +18,6 @@
 #git commit -m "Сообщение о коммите"
 """
 
-from fastapi import FastAPI
-app = FastAPI()
 
 #-------------------3----------------
 def smash(words):
@@ -31,8 +29,3 @@ def smash(words):
     return new_str
 
 res = smash(['I', 'hate', 'myself'])
-print(res)
-
-@app.get('/smash')
-def get_smash():
-    return {"result": smash(['I', 'hate', 'myself'])}

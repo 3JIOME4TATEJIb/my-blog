@@ -26,10 +26,6 @@
 #Например, для [1, 2, 2] должно вернуться 9 потому что 
 #1^2 + 2^2 + 2^2 = 9.
 
-from fastapi import FastAPI
-
-app = FastAPI()
-
 
 #My solution is:
 def square_num(numbers):
@@ -39,11 +35,6 @@ def square_num(numbers):
         squares.append(square)
     return sum(squares)
 
-print(square_num([1, 2, 2]))
-
-@app.get('/square')
-def get_square_num():
-    return {"square result": square_num([1, 2, 2])}
 
 #------------------2--------------------
 """
@@ -65,12 +56,8 @@ def remove_char(s):
             new_word += letter
         return new_word
 
-            
-print(remove_char('xuz'))    
 
-@app.get('/remove')
-def get_remove_char():
-    return {"result of deletion": remove_char('xuz')}
+
 
 
 
