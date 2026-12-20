@@ -1,8 +1,22 @@
-#РЕЗУЛЬТАТЫ ВЫПОЛНЕНИЯ ФУНКЦИЙ + 5 СТРОК 'Hello World' через FastAPI 
-#вызов фреймворка
-from fastapi import FastAPI
+"""
+    Задачи со списками + вывод результата в браузер через FastAPI
 
-app = FastAPI()
+#запуск через FastAPI в браузере:
+#перейти к папке файла (путь)
+#venv/Scripts/activate
+#fastapi dev solutions/lists.py
+
+
+#создание локального репозитория (на ПК) для app.py и коммит после скачивания Git
+#!!!Обязательно писать!!!
+#перейти в папку для создания репозитория (с кодом)
+#git config --global user.name "Dmitry"
+#git config --global user.email "dmitriy.kanaev.00@mail.ru"
+#git init
+#git status 
+#git add app.py
+#git commit -m "Сообщение о коммите"
+"""
 
 #-------------------1-----------------
 #Task: 8 kyu Square(n) Sum
@@ -11,6 +25,11 @@ app = FastAPI()
 #а затем суммировала результаты вместе.
 #Например, для [1, 2, 2] должно вернуться 9 потому что 
 #1^2 + 2^2 + 2^2 = 9.
+
+from fastapi import FastAPI
+
+app = FastAPI()
+
 
 #My solution is:
 def square_num(numbers):
@@ -21,6 +40,10 @@ def square_num(numbers):
     return sum(squares)
 
 print(square_num([1, 2, 2]))
+
+@app.get('/square')
+def get_square_num():
+    return {"square result": square_num([1, 2, 2])}
 
 #------------------2--------------------
 """
@@ -45,43 +68,9 @@ def remove_char(s):
             
 print(remove_char('xuz'))    
 
-#-------------------3----------------
-def smash(words):
-    new_list = []
-    for word in words:
-        new_word = word.strip()
-        new_list.append(new_word)
-    new_str = " ".join(new_list)
-    return new_str
-
-res = smash(['I', 'hate', 'myself'])
-print(res)
-
-
-def hello_five():
-    return ["Hello world"] * 5
-print(hello_five())
-
-#вывод результатов функций через фреймворк
-@app.get('/square')
-def get_square_num():
-    return {"square result": square_num([1, 2, 2])}
-
 @app.get('/remove')
 def get_remove_char():
     return {"result of deletion": remove_char('xuz')}
-@app.get('/smash')
-def get_smash():
-    return {'result': smash(['I', 'hate', 'myself'])}
-
-@app.get('/hello')
-def get_hello_five():
-    return {"messages": hello_five()}
-
-#запуск:
-#перейти к папке файла (путь)
-#venv/Scripts/activate
-#fastapi dev app.py
 
 
 
