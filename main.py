@@ -22,9 +22,8 @@ def get_square_num():
 
 
 @app.get('/lists/remove')
-def get_remove_char():
-    result = remove_char('xuz')
-    return {"result of delition": result}
+def get_remove_char(s: str = "xuz"):
+    return {"result of delition": remove_char(s)}
 
 
 @app.get('/strings/smash')
